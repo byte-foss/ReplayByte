@@ -1,0 +1,39 @@
+#include <winuser.h>
+#include "../frontend/tray/tray_resources.h"
+#include "../common/config/config_resource.h"
+
+// Manifest resource - ID 1 is for EXE main manifest
+1 RT_MANIFEST "replaybyte.manifest"
+
+// Icons
+IDI_ICON_IDLE      ICON "icon_idle.ico"
+IDI_ICON_RECORDING ICON "icon_recording.ico"
+IDI_ICON_SHUTDOWN  ICON "icon_shutdown.ico"
+
+// Authoritative first-run config, loaded by common/config.cpp.
+IDR_DEFAULT_CONFIG RCDATA "config.ini.template"
+
+#include "../common/build_version.h"
+1 VERSIONINFO
+FILEVERSION RB_FILE_VERSION
+PRODUCTVERSION RB_FILE_VERSION
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "ReplayByte"
+   VALUE "FileVersion", CAPTURE_VERSION
+   VALUE "ProductName", "ReplayByte"
+   VALUE "ProductVersion", CAPTURE_VERSION
+   VALUE "OriginalFilename", "ReplayByte.exe"
+   VALUE "InternalName", "ReplayByte"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
